@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wafara Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="logo">WF<span>Journey</span></div>
+      <nav class="nav-links">
+        <a href="#explore">Explore</a>
+        <a href="#vibes">Vibes</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Booking</a>
+      </nav>
+      <button class="glass-btn small" onclick="scrollToSection('explore')">Start Exploring</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="hero-chip">✨ Travel Experience App</div>
+        <h1>Explore Bromo <span>Beyond The Experience</span></h1>
+        <p>
+          Jelajahi destinasi paling ikonik di Bromo dengan pengalaman yang lebih hidup,
+          modern, dan nggak kaku. Bukan sekadar lihat tempat — tapi rasakan vibe perjalanannya.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="scrollToSection('explore')">Explore Destinations</button>
+          <button class="ghost-btn" onclick="scrollToSection('booking')">Build My Trip</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>6+</strong>
+            <span>Destinasi utama</span>
+          </div>
+          <div class="stat-card">
+            <strong>4.8★</strong>
+            <span>Traveler rating</span>
+          </div>
+          <div class="stat-card">
+            <strong>Epic</strong>
+            <span>Sunrise vibes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay-1">
+        <div class="featured-card" id="featuredCard">
+          <img id="featuredImage" src="" alt="Featured destination">
+          <div class="featured-overlay">
+            <div class="featured-badge" id="featuredVibe">Sunrise Hunter</div>
+            <h3 id="featuredName">Penanjakan 1</h3>
+            <p id="featuredDesc">Spot sunrise paling ikonik di kawasan Bromo.</p>
+            <button class="glass-btn" id="featuredOpenBtn">Open Destination</button>
+          </div>
+        </div>
+
+        <div class="floating-mini mini-1">
+          <span>Best Time</span>
+          <strong>05:00 AM</strong>
+        </div>
+
+        <div class="floating-mini mini-2">
+          <span>Travel Mood</span>
+          <strong>Cinematic</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIBES -->
+  <section class="section container reveal" id="vibes">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Choose your vibe</p>
+        <h2>Pilih gaya perjalananmu</h2>
+      </div>
+      <p class="section-sub">Biar eksplorasi terasa lebih personal dan nggak random.</p>
+    </div>
+
+    <div class="vibe-grid">
+      <button class="vibe-card active" data-vibe="all">All</button>
+      <button class="vibe-card" data-vibe="Sunrise Hunter">Sunrise Hunter</button>
+      <button class="vibe-card" data-vibe="Adventure">Adventure</button>
+      <button class="vibe-card" data-vibe="Scenic Photography">Scenic Photography</button>
+      <button class="vibe-card" data-vibe="Cinematic Escape">Cinematic Escape</button>
+      <button class="vibe-card" data-vibe="Cultural Escape">Cultural Escape</button>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section container" id="explore">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Curated spots</p>
+        <h2>Destinasi yang wajib kamu buka</h2>
+      </div>
+      <div class="actions-inline">
+        <button class="ghost-btn small" onclick="openComparePanel()">Compare (<span id="compareCount">0</span>)</button>
+        <button class="ghost-btn small" onclick="showFavoritesOnly()">Favorites</button>
+        <button class="ghost-btn small" onclick="showAllDestinations()">Show All</button>
+      </div>
+    </div>
+
+    <div id="destinationsGrid" class="dest-grid"></div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section container reveal" id="reviews">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Traveler stories</p>
+        <h2>Apa kata traveler</h2>
+      </div>
+      <p class="section-sub">Biar website ini nggak terasa dingin dan terlalu “sistem banget”.</p>
+    </div>
+
+    <div class="review-showcase" id="globalReviewShowcase"></div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section container reveal" id="booking">
+    <div class="booking-wrap">
+      <div class="booking-copy">
+        <p class="eyebrow">Ready to go?</p>
+        <h2>Bikin trip kamu lebih cepat</h2>
+        <p>
+          Mau sunrise, petualangan, atau trip santai? Isi form singkat ini untuk mulai booking perjalananmu.
+        </p>
+      </div>
+
+      <form id="bookingForm" class="booking-form">
+        <div class="field-row">
+          <div class="field">
+            <label>Nama Lengkap</label>
+            <input type="text" id="full_name" placeholder="Nama kamu">
+          </div>
+          <div class="field">
+            <label>No. HP</label>
+            <input type="text" id="phone" placeholder="08xxxxxxxxxx">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Pilih Destinasi</label>
+            <select id="destination_id"></select>
+          </div>
+          <div class="field">
+            <label>Paket</label>
+            <input type="text" id="package_name" placeholder="Contoh: Sunrise Jeep Trip">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Tanggal Trip</label>
+            <input type="date" id="travel_date">
+          </div>
+          <div class="field">
+            <label>Jumlah Orang</label>
+            <input type="number" id="people" min="1" value="1">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Catatan</label>
+          <textarea id="notes" rows="4" placeholder="Contoh: ingin sunrise + foto cinematic"></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn full">Kirim Booking</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DESTINATION PANEL -->
+  <div id="destPanel" class="side-panel">
+    <div class="panel-backdrop" onclick="closeDestPanel()"></div>
+    <div class="panel-sheet">
+      <button class="panel-close" onclick="closeDestPanel()">✕</button>
+      <div id="destPanelContent"></div>
+    </div>
+  </div>
+
+  <!-- COMPARE PANEL -->
+  <div id="comparePanel" class="side-panel">
+    <div class="panel-backdrop" onclick="closeComparePanel()"></div>
+    <div class="panel-sheet compare-sheet">
+      <button class="panel-close" onclick="closeComparePanel()">✕</button>
+      <div class="compare-head">
+        <p class="eyebrow">Compare</p>
+        <h2>Bandingkan destinasi</h2>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ADD DESTINATION MODAL -->
+  <div id="addDestModal" class="side-panel">
+    <div class="panel-backdrop" onclick="closeAddDestModal()"></div>
+    <div class="panel-sheet" style="max-width:480px">
+      <button class="panel-close" onclick="closeAddDestModal()">✕</button>
+      <div style="padding: 2rem 1.5rem 1.5rem">
+        <p class="eyebrow">Manage</p>
+        <h2 style="margin-bottom:1.5rem">Tambah Destinasi</h2>
+        <form id="formTambah" style="display:flex;flex-direction:column;gap:1rem">
+          <div class="field">
+            <label>Nama Destinasi</label>
+            <input type="text" id="addName" placeholder="Contoh: Penanjakan 2" required>
+          </div>
+          <div class="field">
+            <label>Deskripsi Singkat</label>
+            <input type="text" id="addShortDesc" placeholder="Satu kalimat singkat">
+          </div>
+          <div class="field">
+            <label>Link Gambar</label>
+            <input type="text" id="addImageUrl" placeholder="https://...">
+          </div>
+          <div class="field">
+            <label>Harga</label>
+            <input type="text" id="addPrice" placeholder="Contoh: Mulai 150K">
+          </div>
+          <button type="submit" class="primary-btn full" style="margin-top:0.5rem">Tambah Destinasi</button>
+        </form>
+        <p id="addStatus" style="margin-top:1rem;text-align:center;color:#f97316;font-size:0.9rem"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script>
+    function openAddDestModal() {
+      document.getElementById('addDestModal').classList.add('active');
+    }
+    function closeAddDestModal() {
+      document.getElementById('addDestModal').classList.remove('active');
+    }
+
+    document.getElementById('formTambah').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('addName').value.trim();
+      const short_desc = document.getElementById('addShortDesc').value.trim();
+      const image_url = document.getElementById('addImageUrl').value.trim();
+      const price = document.getElementById('addPrice').value.trim();
+      const status = document.getElementById('addStatus');
+
+      if (!name) { status.textContent = 'Nama destinasi wajib diisi.'; return; }
+
+      try {
+        const res = await fetch('/api/destinations/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, short_desc, image_url, price })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          status.style.color = '#4ade80';
+          status.textContent = '✓ Destinasi berhasil ditambahkan!';
+          this.reset();
+          setTimeout(() => { closeAddDestModal(); status.textContent = ''; status.style.color = '#f97316'; }, 1800);
+          if (typeof loadDestinations === 'function') loadDestinations();
+        } else {
+          status.textContent = data.error || 'Gagal menambahkan.';
+        }
+      } catch {
+        status.textContent = 'Terjadi kesalahan.';
+      }
+    });
+  </script>
+</body>
+</html>
